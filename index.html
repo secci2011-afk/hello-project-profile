@@ -66,7 +66,7 @@ async function saveCardImage(){
  result.toBlob(blob=>{if(!blob){$("toast").textContent="画像を作れませんでした。もう一度試してください。";return}const link=$("image-download");if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);link.dataset.url=URL.createObjectURL(blob);link.href=link.dataset.url;link.classList.remove("hide");link.click();$("toast").textContent="画像を作りました。自動保存されない場合は「画像をダウンロード」を押してください。"},"image/png")
 }
 $("save-image").addEventListener("click",saveCardImage);
-$("post-x").addEventListener("click",e=>{const shortText=["ハロプロ自己紹介カードを作りました！",val("name")?"ニックネーム："+val("name"):"",Array.from(document.querySelectorAll('input[name="group"]:checked')).map(i=>i.value).join("・"),"#ハロプロ"].filter(Boolean).join("\n");e.currentTarget.href="https://x.com/intent/post?text="+encodeURIComponent(shortText);$("toast").textContent="Xの投稿画面を開きます。保存した画像は投稿画面で添付してください。"});
+$("post-x").addEventListener("click",e=>{const shortText=["ハロプロ自己紹介カードを作りました！",val("name")?"ニックネーム："+val("name"):"",Array.from(document.querySelectorAll('input[name="group"]:checked')).map(i=>i.value).join("・"),"診断ページ：https://secci2011-afk.github.io/hello-project-profile/","#ハロプロ"].filter(Boolean).join("\n");e.currentTarget.href="https://x.com/intent/post?text="+encodeURIComponent(shortText);$("toast").textContent="Xの投稿画面を開きます。保存した画像は投稿画面で添付してください。"});
 update();
 </script></body></html>
 
